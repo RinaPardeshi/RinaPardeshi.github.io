@@ -1,53 +1,323 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Rina Pardeshi Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rina Pardeshi — .NET Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{font-family:Arial;background:#f4f4f4;margin:0}
-header{background:#0f172a;color:white;text-align:center;padding:40px}
-section{max-width:900px;margin:auto;padding:40px}
-.card{background:white;padding:20px;margin-top:15px;border-radius:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0d0d0d;--ink2:#444;--ink3:#888;
+  --bg:#f7f5f0;--surface:#fff;--accent:#1a3a5c;
+  --accent2:#c8522a;--line:#e0ddd6;
+  --font-head:'DM Serif Display',serif;
+  --font-body:'Manrope',sans-serif;
+  --font-mono:'DM Mono',monospace;
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100}
+.nav-logo{font-family:var(--font-mono);font-size:13px;color:var(--ink2);letter-spacing:.04em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:13px;color:var(--ink2);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:var(--accent2)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 380px;min-height:88vh;border-bottom:1px solid var(--line)}
+.hero-left{padding:5rem 3rem 4rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
+.hero-tag{font-family:var(--font-mono);font-size:12px;color:var(--accent2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.2rem}
+.hero-name{font-family:var(--font-head);font-size:clamp(48px,6vw,80px);line-height:1.05;color:var(--ink);margin-bottom:1rem}
+.hero-name em{font-style:italic;color:var(--accent)}
+.hero-bio{font-size:16px;color:var(--ink2);max-width:480px;line-height:1.8;margin-bottom:2.5rem}
+.hero-cta{display:flex;gap:1rem}
+.btn-primary{background:var(--accent);color:#fff;padding:.75rem 1.75rem;border-radius:3px;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.05em;transition:background .2s}
+.btn-primary:hover{background:var(--accent2)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink2);padding:.75rem 1.75rem;border-radius:3px;font-size:13px;font-weight:500;text-decoration:none;letter-spacing:.05em;transition:all .2s}
+.btn-ghost:hover{border-color:var(--ink2)}
+.hero-right{padding:4rem 2.5rem;display:flex;flex-direction:column;justify-content:center;gap:2rem}
+.stat-block{border-left:2px solid var(--accent2);padding-left:1.2rem}
+.stat-num{font-family:var(--font-head);font-size:40px;color:var(--ink)}
+.stat-label{font-size:12px;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;margin-top:.2rem}
+.skill-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.pill{background:var(--bg);border:1px solid var(--line);padding:.3rem .75rem;border-radius:2px;font-family:var(--font-mono);font-size:11px;color:var(--ink2)}
+
+/* SECTION */
+section{padding:5rem 3rem;border-bottom:1px solid var(--line)}
+.section-label{font-family:var(--font-mono);font-size:11px;color:var(--ink3);letter-spacing:.15em;text-transform:uppercase;margin-bottom:2.5rem;display:flex;align-items:center;gap:.75rem}
+.section-label::after{content:'';flex:1;height:1px;background:var(--line)}
+.section-title{font-family:var(--font-head);font-size:clamp(32px,4vw,48px);color:var(--ink);line-height:1.1;max-width:600px;margin-bottom:2rem}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.project-card{background:var(--surface);padding:2rem;transition:background .2s;position:relative;overflow:hidden}
+.project-card:hover{background:var(--bg)}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent2);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.project-card:hover::before{transform:scaleX(1)}
+.project-year{font-family:var(--font-mono);font-size:11px;color:var(--ink3);margin-bottom:.75rem}
+.project-name{font-family:var(--font-head);font-size:22px;color:var(--ink);margin-bottom:.75rem;line-height:1.2}
+.project-desc{font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:1.2rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font-family:var(--font-mono);font-size:10px;background:var(--bg);border:1px solid var(--line);padding:.25rem .6rem;border-radius:2px;color:var(--ink3)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:0}
+.exp-item{display:grid;grid-template-columns:200px 1fr;border-bottom:1px solid var(--line);padding:2.5rem 0}
+.exp-item:last-child{border-bottom:none}
+.exp-meta{padding-right:2rem}
+.exp-period{font-family:var(--font-mono);font-size:12px;color:var(--ink3);margin-bottom:.5rem}
+.exp-company{font-size:14px;font-weight:600;color:var(--accent);line-height:1.4}
+.exp-role{font-family:var(--font-head);font-size:22px;color:var(--ink);margin-bottom:.75rem}
+.exp-points{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.exp-points li{font-size:14px;color:var(--ink2);padding-left:1.2rem;position:relative;line-height:1.6}
+.exp-points li::before{content:'—';position:absolute;left:0;color:var(--accent2)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem}
+.skill-cat-title{font-family:var(--font-mono);font-size:11px;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.skill-cat ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.skill-cat li{font-size:14px;color:var(--ink2);padding-left:1rem;position:relative}
+.skill-cat li::before{content:'·';position:absolute;left:0;color:var(--ink3);font-size:18px;line-height:1}
+
+/* CONTACT */
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.big-text{font-family:var(--font-head);font-size:clamp(36px,5vw,64px);line-height:1.1;color:var(--ink);margin-bottom:1.5rem}
+.big-text em{color:var(--accent2);font-style:italic}
+.contact-details{display:flex;flex-direction:column;gap:1rem}
+.contact-row{display:flex;align-items:center;gap:.75rem;font-size:14px;color:var(--ink2);text-decoration:none}
+.contact-row:hover{color:var(--accent)}
+.contact-icon{width:36px;height:36px;border:1px solid var(--line);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:14px;flex-shrink:0}
+.cert-block{background:var(--surface);border:1px solid var(--line);padding:1.5rem;border-radius:3px;margin-bottom:.75rem}
+.cert-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:.3rem}
+.cert-sub{font-size:12px;color:var(--ink3)}
+
+/* FOOTER */
+footer{padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--ink3)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{border-top:1px solid var(--line)}
+  .exp-item{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr}
+  nav{padding:1rem 1.5rem}
+  section{padding:3rem 1.5rem}
+  .hero-left{padding:3rem 1.5rem}
+  .hero-right{padding:2rem 1.5rem}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-left>*{animation:fadeUp .6s ease both}
+.hero-tag{animation-delay:.05s}.hero-name{animation-delay:.15s}.hero-bio{animation-delay:.25s}.hero-cta{animation-delay:.35s}
 </style>
 </head>
-
 <body>
 
-<header>
-<h1>Rina Bhushan Pardeshi</h1>
-<p>Full Stack .NET Developer</p>
-</header>
+<nav>
+  <div class="nav-logo">Rina Pardeshi — Portfolio</div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-<section>
-<h2>About Me</h2>
-<p>I am a Full Stack .NET Developer working at Nullplex Software Pvt Ltd. I build web applications using ASP.NET Core, Blazor, SQL Server and JavaScript.</p>
-</section>
-
-<section>
-<h2>Skills</h2>
-<div class="card">
-ASP.NET Core | Blazor | SQL Server | Dapper | JavaScript | HTML | CSS | Git
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">ASP.NET Core &amp; MVC Developer · Nashik, India</div>
+    <h1 class="hero-name">Rina<br><em>Pardeshi</em></h1>
+    <p class="hero-bio">4 years building scalable web applications and RESTful APIs. From Blazor dashboards to payment integrations — clean architecture, real delivery.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-block">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Years of experience</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Production projects shipped</div>
+    </div>
+    <div style="margin-top:1rem">
+      <div class="stat-label" style="margin-bottom:.75rem">Core stack</div>
+      <div class="skill-pills">
+        <span class="pill">C#</span>
+        <span class="pill">ASP.NET Core</span>
+        <span class="pill">Blazor</span>
+        <span class="pill">EF Core</span>
+        <span class="pill">SQL Server</span>
+        <span class="pill">MySQL</span>
+        <span class="pill">JWT</span>
+        <span class="pill">REST APIs</span>
+      </div>
+    </div>
+  </div>
 </div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected work</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-year">2023 – Present · Nullplex Software</div>
+      <div class="project-name">OpenMeet</div>
+      <p class="project-desc">Online meeting &amp; event management platform. Built the full UI in Blazor + MudBlazor, integrated Stripe subscriptions, Google OAuth 2.0 login, and automated email invitations via Brevo.</p>
+      <div class="project-tags">
+        <span class="tag">Blazor</span><span class="tag">MudBlazor</span><span class="tag">ASP.NET Core</span><span class="tag">Stripe</span><span class="tag">Google OAuth</span><span class="tag">MySQL</span><span class="tag">GitLab CI/CD</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-year">2023 – Present · Nullplex Software</div>
+      <div class="project-name">ChantEasy</div>
+      <p class="project-desc">Mantra management system serving a Flutter mobile app. Designed secure REST APIs and a full-featured admin panel for mantra lifecycle management, chanting history, and wellness content.</p>
+      <div class="project-tags">
+        <span class="tag">ASP.NET Core Web API</span><span class="tag">MVC</span><span class="tag">EF Core</span><span class="tag">SQL Server</span><span class="tag">Swagger</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-year">2023 – Present · Nullplex Software</div>
+      <div class="project-name">PAN India Marine Services</div>
+      <p class="project-desc">Container management system for inbound &amp; outbound marine operations. Built clean-architecture services, repositories, and optimised stored procedures. Deployed via GitHub Actions to Plesk.</p>
+      <div class="project-tags">
+        <span class="tag">ASP.NET MVC</span><span class="tag">ASP.NET Core</span><span class="tag">SQL Server</span><span class="tag">Stored Procs</span><span class="tag">GitHub Actions</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-year">2022 – 2023 · OTS Software</div>
+      <div class="project-name">Payment Processing System</div>
+      <p class="project-desc">End-to-end e-commerce MVC application with Razorpay gateway and webhook-based real-time transaction handling. Included an admin panel for product management and dynamic AJAX-powered UI.</p>
+      <div class="project-tags">
+        <span class="tag">ASP.NET MVC</span><span class="tag">Razorpay</span><span class="tag">Ajax</span><span class="tag">SQL Server</span><span class="tag">JavaScript</span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2>Projects</h2>
-
-<div class="card">
-<h3>Container Yard Management System</h3>
-<p>MoveIn / MoveOut management, survey photos, invoice generation.</p>
-</div>
-
-<div class="card">
-<h3>aspCart E-commerce</h3>
-<p>Razorpay payment integration and COD system.</p>
-</div>
-
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Nov 2023 – Present</div>
+        <div class="exp-company">Nullplex Software Pvt. Ltd.<br>Nashik</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">.NET Developer</div>
+        <ul class="exp-points">
+          <li>Built and shipped three production applications: OpenMeet, ChantEasy, and a marine container management system.</li>
+          <li>Implemented Google OAuth 2.0, JWT-based role authorisation, and Stripe subscription billing.</li>
+          <li>Managed CI/CD pipelines using GitLab and GitHub Actions; deployed to SmarterASP.NET and Plesk.</li>
+          <li>Led API design and documentation with Swagger; end-to-end testing with Postman.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">May 2022 – Oct 2023</div>
+        <div class="exp-company">OTS Software Business &amp; Media Solution<br>Nashik</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">.NET Developer</div>
+        <ul class="exp-points">
+          <li>Developed and maintained an ASP.NET MVC payment processing application following clean architecture.</li>
+          <li>Integrated Razorpay with webhook-based transaction handling for real-time payment updates.</li>
+          <li>Built an admin panel for full product lifecycle management with dynamic AJAX UI.</li>
+          <li>Implemented server-side validations and error handling to ensure transaction reliability.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2>Contact</h2>
-<p>Email: rina.pardeshi@nullplex.in</p>
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-cat">
+      <div class="skill-cat-title">Languages &amp; Frameworks</div>
+      <ul><li>C# / LINQ</li><li>ASP.NET Core / MVC</li><li>Blazor + MudBlazor</li><li>Entity Framework Core</li></ul>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">Databases</div>
+      <ul><li>SQL Server</li><li>MySQL</li><li>Stored Procedures</li><li>EF Core Migrations</li></ul>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">APIs &amp; Auth</div>
+      <ul><li>RESTful APIs</li><li>JWT Authentication</li><li>Role-based Authorization</li><li>Google OAuth 2.0</li></ul>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">Payments &amp; Email</div>
+      <ul><li>Stripe</li><li>Razorpay</li><li>SMTP / Brevo</li></ul>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">Frontend</div>
+      <ul><li>HTML / CSS</li><li>JavaScript / Ajax</li><li>MudBlazor</li></ul>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">Tools &amp; DevOps</div>
+      <ul><li>GitLab / GitHub Actions</li><li>Postman / Swagger</li><li>Firebase</li><li>Plesk / SmarterASP.NET</li></ul>
+    </div>
+  </div>
 </section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in touch</div>
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="big-text">Let's build<br>something<br><em>great.</em></div>
+      <div class="contact-details">
+        <a href="mailto:rinapardeshi08@gmail.com" class="contact-row">
+          <div class="contact-icon">✉</div>
+          rinapardeshi08@gmail.com
+        </a>
+        <a href="tel:+919607008893" class="contact-row">
+          <div class="contact-icon">☎</div>
+          +91 96070 08893
+        </a>
+        <a href="https://rinapardeshi.github.io/" target="_blank" class="contact-row">
+          <div class="contact-icon">⇗</div>
+          rinapardeshi.github.io
+        </a>
+        <div class="contact-row" style="cursor:default">
+          <div class="contact-icon">📍</div>
+          Nashik, Maharashtra
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:1rem">Certifications</div>
+      <div class="cert-block">
+        <div class="cert-title">Sabedor Software — .NET Developer</div>
+        <div class="cert-sub">ASP.NET Core · C# · SQL · EF · REST APIs · Cloud-ready .NET</div>
+      </div>
+      <div class="cert-block">
+        <div class="cert-title">Sabedor Software — Software Testing</div>
+        <div class="cert-sub">Testing fundamentals · Test design · Test case management</div>
+      </div>
+      <div class="cert-block">
+        <div class="cert-title">Education</div>
+        <div class="cert-sub">BCA · Pune University · First Class</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Rina Bhushan Pardeshi</span>
+  <span>ASP.NET Core &amp; MVC Developer · 4 Years</span>
+</footer>
 
 </body>
 </html>
